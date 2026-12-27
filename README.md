@@ -48,11 +48,3 @@ Request ID middleware creates an ID and returns it in `X-Request-Id`. Logger rec
 4. Middleware replaces manually running request logging and processing inside `http.createServer()`.
 5. Express 5 forwards errors thrown by async route handlers to the centralized error handler.
 
-## Project structure
-`src/app.js`, `src/server.js`, `src/routes/`, `src/controllers/`, `src/models/`, `src/middleware/`, `data/movies.json`, `postman/assignment2.postman_collection.json`.
-
-## AI usage statement
-OpenAI ChatGPT was used to help create and review the project structure, implementation, README and Postman collection. The student should run, test, understand and be able to explain the submitted code.
-
-## Git reminder
-Create at least five meaningful commits during development. Do not create empty commits just to reach the required number. Submit the GitHub repository link and a ZIP without `node_modules` to Moodle.
