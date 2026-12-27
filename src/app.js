@@ -1,0 +1,17 @@
+const express=require("express");
+const app=express();
+const requestId=require("./middleware/requestId");
+const logger=require("./middleware/logger");
+const moviesRouter=require("./routes/movies.routes");
+const controller=require("./controllers/movies.controller");
+const notFound=require("./middleware/notFound");
+const errorHandler=require("./middleware/errorHandler");
+app.use(requestId);
+app.use(logger);
+app.use(express.json());
+app.get("/",controller.getInfo);
+app.all("/",(req,res)=>{res.set("Allow","GET");res.status(405).json({error:{status:405,message:"Method not allowed"}});});
+app.use("/api/movies",moviesRouter);
+app.use(notFound);
+app.use(errorHandler);
+module.exports=app;

@@ -1,0 +1,1 @@
+module.exports = function logger(req,res,next) { const start=Date.now(); const timestamp=new Date().toISOString(); res.on("finish",()=>console.log(`[${timestamp}] ${req.id.slice(0,8)} ${req.method} ${req.originalUrl} ${res.statusCode} - ${Date.now()-start}ms`)); next(); };
