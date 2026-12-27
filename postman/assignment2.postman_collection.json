@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "Assignment 2 - Movies API",
+    "description": "Express 5 Movies API for Assignment 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "movieId",
+      "value": "6f7a9b10-1111-4aaa-8bbb-000000000001"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET API info",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "GET all movies",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies"
+      }
+    },
+    {
+      "name": "GET movies by genre",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies?genre=Sci-Fi"
+      }
+    },
+    {
+      "name": "GET one movie",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "POST create movie",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Arrival\",\n  \"genre\": \"Sci-Fi\",\n  \"year\": 2016,\n  \"rating\": 7.9\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PUT replace movie",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Arrival\",\n  \"genre\": \"Sci-Fi\",\n  \"year\": 2016,\n  \"rating\": 8.0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "PATCH update movie",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 8.2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE movie",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/movies/{{movieId}}"
+      }
+    },
+    {
+      "name": "ERROR - invalid JSON",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ invalid json }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ERROR - validation failed",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/movies",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"genre\": \"Sci-Fi\",\n  \"year\": 1700,\n  \"rating\": 12\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "ERROR - movie not found (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/movies/not-existing-id"
+      }
+    },
+    {
+      "name": "ERROR - unsupported method (405)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/movies"
+      }
+    },
+    {
+      "name": "ERROR - unknown path (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/unknown"
+      }
+    }
+  ]
+}
